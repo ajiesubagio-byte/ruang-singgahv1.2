@@ -215,8 +215,20 @@ const data = {
 }
 
 async function filterData() {
-  const kamar = document.getElementById("filterKamar").value;
-  const tanggal = document.getElementById("filterTanggal").value;
+  const nomorKamar = document.getElementById("filterKamar").value;
+  let tanggal = document.getElementById("filterTanggal").value;
+
+  // pastikan format tanggal jadi yyyy-mm-dd
+  if (tanggal) {
+    const d = new Date(tanggal);
+    const tahun = d.getFullYear();
+    const bulan = ("0" + (d.getMonth() + 1)).slice(-2);
+    const tgl = ("0" + d.getDate()).slice(-2);
+    tanggal = `${tahun}-${bulan}-${tgl}`;
+  }
+
+  const url = `${scriptUrl}?action=getBooking&nomorKamar=${nomorKamar}&tanggal=${tanggal}`;
+
   const url = `${scriptURL}?action=getBooking&nomorKamar=${kamar}&tanggal=${tanggal}`;
   const res = await fetch(url);
   const data = await res.json();
@@ -280,3 +292,4 @@ async function hapusBooking(index) {
 </script>
 </body>
 </html>
+
